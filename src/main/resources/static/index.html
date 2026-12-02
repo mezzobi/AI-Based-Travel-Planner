@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f2">
+    <title>Wayfarer — Your trip, thoughtfully planned</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/" aria-label="Wayfarer home"><span class="brand-mark">w</span> wayfarer<span class="brand-period">.</span></a>
+    <div class="topbar-note"><span class="sparkle">✳</span> A little more wonder in every journey</div>
+    <a class="topbar-link" href="#planner">Plan a trip <span aria-hidden="true">↗</span></a>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow"><span></span> YOUR NEXT CHAPTER STARTS HERE</p>
+            <h1>Somewhere<br>new is <em>calling.</em></h1>
+            <p class="hero-description">Big ideas, little details. Tell us where you’re dreaming of, and we’ll make a trip that feels like yours.</p>
+            <a class="hero-cta" href="#planner">Find your way <span aria-hidden="true">↓</span></a>
+            <div class="hero-footnote"><span class="avatars">✦ &nbsp;✳ &nbsp;✧</span> Made for the way you travel</div>
+        </div>
+        <div class="hero-art" role="img" aria-label="Illustrated sun over a distant mountain landscape">
+            <div class="sun"></div>
+            <div class="cloud cloud-one"></div>
+            <div class="cloud cloud-two"></div>
+            <div class="mountain mountain-back"></div>
+            <div class="mountain mountain-mid"></div>
+            <div class="mountain mountain-front"></div>
+            <div class="art-caption"><span>01 / 04</span><span>THE ART OF GETTING LOST</span></div>
+            <div class="art-stamp">GO<br><span>somewhere</span></div>
+        </div>
+    </section>
+
+    <section id="planner" class="planner-section">
+        <div class="section-intro">
+            <p class="eyebrow"><span></span> YOUR PERSONAL TRIP DESIGNER</p>
+            <h2>Let’s make a plan.</h2>
+            <p>Just a few details. We’ll take it from here.</p>
+        </div>
+
+        <div class="planner-layout">
+            <form id="planner-form" class="planner-form">
+                <label class="field-label" for="destination">Where to?</label>
+                <div class="input-wrap destination-wrap">
+                    <span class="input-icon" aria-hidden="true">⌖</span>
+                    <input id="destination" name="destination" type="text" placeholder="A city, a coast, a state of mind..." maxlength="120" required autocomplete="off">
+                </div>
+
+                <div class="form-row">
+                    <div class="field-group">
+                        <label class="field-label" for="days">How long?</label>
+                        <div class="select-wrap">
+                            <select id="days" name="days">
+                                <option value="1">1 day</option><option value="2">2 days</option>
+                                <option value="3" selected>3 days</option><option value="4">4 days</option>
+                                <option value="5">5 days</option><option value="6">6 days</option>
+                                <option value="7">7 days</option><option value="10">10 days</option>
+                                <option value="14">14 days</option>
+                            </select>
+                            <span aria-hidden="true">⌄</span>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label" for="travel-style">Your kind of trip</label>
+                        <div class="select-wrap">
+                            <select id="travel-style" name="travelStyle">
+                                <option>Balanced</option><option>On a budget</option>
+                                <option>A little luxe</option><option>Slow & easy</option>
+                                <option>Outdoorsy</option><option>Culture & history</option>
+                            </select>
+                            <span aria-hidden="true">⌄</span>
+                        </div>
+                    </div>
+                </div>
+
+                <label class="field-label" for="interests">What are you into? <span class="optional">(optional)</span></label>
+                <div class="input-wrap">
+                    <span class="input-icon interest-icon" aria-hidden="true">✳</span>
+                    <input id="interests" name="interests" type="text" placeholder="Food, art, hidden gems, long walks..." maxlength="300">
+                </div>
+                <button class="submit-button" type="submit"><span class="button-label">Dream up my trip</span><span aria-hidden="true">↗</span></button>
+                <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+                <p class="privacy-note"><span aria-hidden="true">✧</span> Made with a little help from AI, and a lot of care.</p>
+            </form>
+
+            <aside class="planner-aside">
+                <div class="aside-note">
+                    <span class="aside-asterisk">✳</span>
+                    <p>Not a checklist.<br><em>A feeling.</em></p>
+                    <span class="aside-small">GOOD TRIPS LEAVE ROOM FOR SURPRISE.</span>
+                </div>
+                <div class="aside-doodle" aria-hidden="true">
+                    <span class="doodle-sun">☼</span><span class="doodle-line">〰〰〰〰</span>
+                    <span class="doodle-plane">↗</span>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <section id="results" class="results-section" hidden>
+        <div class="results-heading">
+            <div><p class="eyebrow"><span></span> YOUR ITINERARY</p><h2 id="plan-title"></h2><p id="plan-overview"></p></div>
+            <button id="new-trip" class="text-button" type="button">← Edit your trip</button>
+        </div>
+        <div class="results-grid">
+            <div id="itinerary" class="itinerary"></div>
+            <div id="map" class="map-panel" aria-label="Map showing your itinerary"></div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer"><a class="brand footer-brand" href="/"><span class="brand-mark">w</span> wayfarer<span class="brand-period">.</span></a><span>Go well. Come back different.</span><span>Designed for detours <span class="footer-spark">✳</span></span></footer>
+<script src="/app.js" defer></script>
+</body>
+</html>
